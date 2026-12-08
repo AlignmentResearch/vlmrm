@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-from setuptools import find_packages, setup
+from setuptools import find_namespace_packages, setup
 
 setup(
     name="vlmrm",
@@ -48,9 +48,13 @@ setup(
             "ruff==0.0.284",
         ],
     },
-    packages=find_packages("src"),
+    packages=find_namespace_packages(where="src", include=["vlmrm", "vlmrm.*"]),
     package_dir={"": "src"},
-    package_data={"vlmrm": ["py.typed"]},
+    package_data={
+        "vlmrm": ["py.typed"],
+        "vlmrm.envs.classic_control": ["*.png"],
+        "vlmrm.envs.mujoco": ["*.png", "*.xml"],
+    },
     entry_points={
         "console_scripts": [
             "vlmrm = vlmrm.cli.main:main",
