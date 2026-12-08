@@ -43,12 +43,10 @@ def sample_images(config_str: str):
     config_dict = yaml.load(config_str, Loader=yaml.FullLoader)
     config = SampleImagesConfig(**config_dict)
 
-    random.seed(config.seed)
-
     with os.scandir(config.dataset_path) as entries:
-        images = [entry.name for entry in entries if entry.is_file()]
+        images = sorted(entry.name for entry in entries if entry.is_file())
 
-    selected_images = random.sample(images, config.sample_size)
+    selected_images = random.Random(config.seed).sample(images, config.sample_size)
 
     images = [
         Image.open((config.dataset_path / image_filename).resolve())
