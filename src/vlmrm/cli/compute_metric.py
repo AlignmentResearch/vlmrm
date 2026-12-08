@@ -32,6 +32,8 @@ def integrate_human_labels(config_str: str):
 
     config_dict = yaml.load(config_str, Loader=yaml.FullLoader)
     config = ComputeMetricConfig(**config_dict)
+    if len(config.dataset_paths) != len(config.run_names):
+        raise ValueError("dataset_paths and run_names must have the same length")
 
     float_labels = [float(label) for label in config.labels]
     print(float_labels)
